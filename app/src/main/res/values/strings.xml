@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">VK_HW1_Empty_activity</string>
+    <string name="fab_add">Добавить</string>
 </resources>

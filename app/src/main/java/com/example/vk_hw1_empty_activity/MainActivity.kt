@@ -24,7 +24,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.toMutableStateList
@@ -32,6 +31,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.integerResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.vk_hw1_empty_activity.ui.theme.VK_HW1_Empty_activityTheme
@@ -51,6 +54,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
 @Composable
 fun MyScreen(
     modifier: Modifier = Modifier,
@@ -62,7 +66,11 @@ fun MyScreen(
         )
     ) { mutableStateListOf(0) }
     val configuration = LocalConfiguration.current
-    val columns = if (configuration.orientation == Configuration.ORIENTATION_PORTRAIT) 3 else 4
+    val columns = if (configuration.orientation == Configuration.ORIENTATION_PORTRAIT) {
+        integerResource(R.integer.grid_columns_portrait)
+    } else {
+        integerResource(R.integer.grid_columns_landscape)
+    }
 
     Box(
         modifier = modifier
@@ -73,13 +81,17 @@ fun MyScreen(
             modifier = Modifier
                 .fillMaxSize(),
             state = rememberLazyGridState(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.lazy_grid_horizontal_spacing)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.lazy_grid_vertical_spacing)
+            ),
             contentPadding = PaddingValues(
-                top = 0.dp,
-                start = 16.dp,
-                end = 16.dp,
-                bottom = 80.dp
+                top = dimensionResource(R.dimen.grid_content_padding_top),
+                start = dimensionResource(R.dimen.grid_content_padding_start),
+                end = dimensionResource(R.dimen.grid_content_padding_end),
+                bottom = dimensionResource(R.dimen.grid_content_padding_bottom)
             )
         ) {
             items(
@@ -88,7 +100,12 @@ fun MyScreen(
             ) { item ->
                 Box(
                     modifier = Modifier
-                        .background(if (item%2==0) Color.Red else Color.Blue)
+                        .background(if (item%2==0) {
+                            colorResource(R.color.red)
+                        } else {
+                            colorResource(R.color.blue)
+                        }
+                        )
                         .aspectRatio(1f),
                     contentAlignment = Alignment.Center
                 ) {
@@ -104,11 +121,11 @@ fun MyScreen(
             onClick = { list.add(list.last() + 1) },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(16.dp)
+                .padding(dimensionResource(R.dimen.action_button_padding))
         ) {
             Icon(
                 Icons.Filled.Add,
-                contentDescription = "Добавить",
+                contentDescription = stringResource(R.string.fab_add),
             )
         }
     }
