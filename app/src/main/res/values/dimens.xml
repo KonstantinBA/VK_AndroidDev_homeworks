@@ -7,4 +7,8 @@
     <dimen name="grid_content_padding_end">16dp</dimen>
     <dimen name="grid_content_padding_bottom">80dp</dimen>
     <dimen name="action_button_padding">16dp</dimen>
+    <dimen name="cat_item_corner_radius">8dp</dimen>
+    <dimen name="pagination_progress_padding">16dp</dimen>
+    <dimen name="error_placeholder_spacing">8dp</dimen>
+    <dimen name="error_placeholder_horizontal_padding">32dp</dimen>
 </resources>

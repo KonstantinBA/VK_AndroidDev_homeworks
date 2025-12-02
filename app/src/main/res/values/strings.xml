@@ -1,4 +1,17 @@
 <resources>
     <string name="app_name">VK_HW1_Empty_activity</string>
     <string name="fab_add">Добавить</string>
+    <string name="cataas_base_url">https://cataas.com</string>
+
+    <string name="retry">Повторить</string>
+    <string name="error_message">
+        Не удалось загрузить котиков. Проверьте соединение и попробуйте ещё раз.
+    </string>
+
+    <string name="notification_title">Котик</string>
+    <string name="notification_text">Вы нажали на котика под номером %1$d</string>
+    <string name="cats_notification_channel_id">cats_channel</string>
+    <string name="cats_notification_channel_name">Котики</string>
+
+    <string name="content_description_cat_item">Картинка кота под номером %1$d</string>
 </resources>
