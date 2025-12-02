@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -36,7 +37,6 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.integerResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.example.vk_hw1_empty_activity.ui.theme.VK_HW1_Empty_activityTheme
 
 class MainActivity : ComponentActivity() {
@@ -106,7 +106,8 @@ fun MyScreen(
                             colorResource(R.color.blue)
                         }
                         )
-                        .aspectRatio(1f),
+                        .aspectRatio(1f)
+                        .clickable {list.remove(item)},
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -118,7 +119,7 @@ fun MyScreen(
         }
 
         FloatingActionButton(
-            onClick = { list.add(list.last() + 1) },
+            onClick = { list.add((list.lastOrNull() ?: -1) + 1) },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(dimensionResource(R.dimen.action_button_padding))
